@@ -38,6 +38,8 @@ export class ProjectsController {
         title: projectData.title,
         description: projectData.description,
         budget: parseFloat(projectData.budget),
+        category: projectData.category,
+        skills: projectData.skills ?? [],
         clientId: projectData.clientId,
         fileUrl: fileUrl,
         status: 'OPEN',

@@ -13,6 +13,7 @@ export class ProposalsController {
     const proposal = await this.prisma.proposal.create({
       data: {
         amount: proposalData.amount,
+        coverLetter: proposalData.coverLetter ?? 'Propuesta enviada desde la plataforma.',
         projectId: proposalData.projectId,
         freelancerId: proposalData.freelancerId,
       },
