@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  name      String?
+  password  String
+  role      Role       @default(FREELANCER)
+  projects  Project[]  @relation("ClientProjects")
+  proposals Proposal[]
+  createdAt DateTime   @default(now())
+}
+
+model Project {
+  id          String     @id @default(uuid())
+  title       String
+  description String
+  budget      Float
+  status      String     @default("OPEN")
+  clientId    String
+  client      User       @relation("ClientProjects", fields: [clientId], references: [id])
+  proposals   Proposal[]
+  fileUrl     String?    // Para guardar la ruta de archivos/fotos en Supabase
+  createdAt   DateTime   @default(now())
+}
+
+model Proposal {
+  id           String  @id @default(uuid())
+  amount       Float
+  projectId    String
+  project      Project @relation(fields: [projectId], references: [id])
+  freelancerId String
+  freelancer   User    @relation(fields: [freelancerId], references: [id])
+}
+
+enum Role {
+  CLIENT
+  FREELANCER
+}
